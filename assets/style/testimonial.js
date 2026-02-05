@@ -3,64 +3,71 @@
     {
       title: "Clarity, discipline, and a long-term investment mindset.",
       text: "Their approach is clear and well-structured, which made the entire process easy to trust.",
-      name: "Nizam",
+      name: "nizam",
       avatar: "assets/image/avatar-1.jpg",
       rating: "4.9/5"
     },
     {
-      title: "A transparent and well-governed investment process.",
-      text: "We appreciated the disciplined framework and clear communication throughout the partnership.",
-      name: "Ayaan",
+      title: "Exceptional governance and strategic insight.",
+      text: "Torola provided us with a roadmap that was both ambitious and achievable. Truly professional execution.",
+      name: "Sarah Jenkins",
       avatar: "assets/image/avatar-2.jpg",
       rating: "5.0/5"
     }
   ];
 
   let index = 0;
-  const track = document.getElementById("testimonialTrack");
-  const next = document.getElementById("nextTestimonial");
-  const prev = document.getElementById("prevTestimonial");
+  
+  const track = document.getElementById("testimonialContent");
+  const next = document.getElementById("nextBtn");
+  const prev = document.getElementById("prevBtn");
 
-  function render(direction = 1) {
-    const offset = direction > 0 ? -20 : 20;
-
-    track.style.transform = `translateX(${offset}px)`;
+  function render(direction) {
+    // Smooth Fade Out
+    track.style.transition = "opacity 0.3s ease, transform 0.3s ease";
     track.style.opacity = "0";
+    track.style.transform = `translateX(${direction * 10}px)`;
 
     setTimeout(() => {
       const t = data[index];
 
+      // Update HTML to match the specific design
       track.innerHTML = `
-        <div class="testimonial-slide">
-          <h3 class="text-4xl font-semibold leading-tight mb-6">
-            ${t.title}
-          </h3>
-          <p class="text-lg text-slate-600 mb-10 max-w-xl">
-            ${t.text}
-          </p>
-          <div class="flex items-center gap-4">
-            <img src="${t.avatar}" class="w-12 h-12 rounded-full object-cover" />
+        <h3 class="text-3xl md:text-5xl font-medium leading-[1.2] mb-8 text-black tracking-tight">
+          ${t.title}
+        </h3>
+
+        <p class="text-lg text-slate-500 mb-12 leading-relaxed max-w-lg">
+          ${t.text}
+        </p>
+
+        <div class="flex items-center gap-4">
+          <img src="${t.avatar}" alt="${t.name}" class="w-14 h-14 rounded-full object-cover" />
+          <div>
             <div class="flex items-center gap-2">
-              <span class="font-medium">${t.name}</span>
-              <span class="text-sm text-slate-500">${t.rating}</span>
-              <span class="text-yellow-400">★★★★★</span>
+              <span class="text-sm font-semibold text-slate-500">${t.rating}</span>
+              <div class="flex text-[#FFC107] text-xs">★★★★★</div>
             </div>
+            <p class="text-[#FFC107] font-medium text-sm mt-0.5">${t.name}</p>
           </div>
         </div>
       `;
 
-      track.style.transform = "translateX(0)";
+      // Fade In
       track.style.opacity = "1";
-    }, 250);
+      track.style.transform = "translateX(0)";
+    }, 300);
   }
 
-  next.onclick = () => {
-    index = (index + 1) % data.length;
-    render(1);
-  };
+  if (next && prev && track) {
+    next.onclick = () => {
+      index = (index + 1) % data.length;
+      render(1);
+    };
 
-  prev.onclick = () => {
-    index = (index - 1 + data.length) % data.length;
-    render(-1);
-  };
+    prev.onclick = () => {
+      index = (index - 1 + data.length) % data.length;
+      render(-1);
+    };
+  }
 })();
